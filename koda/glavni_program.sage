@@ -1,9 +1,8 @@
-
 # ============================================================
 # GLAVNI PROGRAM
 # ============================================================
 
-# Nalozimo vse potrebne datoteke
+
 load("koda/sombor.sage")
 load("koda/generiranje.sage")
 load("koda/klasifikacija.sage")
@@ -14,77 +13,46 @@ load("koda/shranjevanje.sage")
 
 
 def glavni_program(n, delta, alfa_vrednosti):
-    """
-    Izvede analizo najvecjega generaliziranega
-    Somborjevega indeksa za podane parametre.
-    """
+    return analiza_alfa(n, delta, alfa_vrednosti)
 
-    # Izvedemo analizo za vse vrednosti alfa
-    rezultati = analiza_alfa(n, delta, alfa_vrednosti)
-
-    return rezultati
-
-
-
-# ============================================================
-# ANALIZA IN RISANJE ZA VEC VREDNOSTI ALFA
-# ============================================================
 
 def analiza_in_risanje(n, delta, alfa_vrednosti):
-    import time
 
-    # Zacetni seznam rezultatov
+    print(f"\n---------------\nn = {n}\n---------------\n")
+
+    alfe = list(alfa_vrednosti)
+    # Vse maksimume poiscemo v istem prehodu skozi drevesa.
+    maksimumi, drevesa, stevilo, razredi, cas = poisci_maksimume(n, delta, alfe)
+
     rezultati = []
+    vrstice = []
+    print(f"Pregledanih dreves: {stevilo}")
+    print(f"Število razredov: {razredi}")
 
-    # Obravnavamo vsako vrednost alfa posebej
-    for alpha in alfa_vrednosti:
+    for i, alpha in enumerate(alfe):
+        najvecji_indeks = maksimumi[i]
+        najboljsa_drevesa = drevesa[i]
 
-        print("--------------------------------")
-        print(f"Analiza za alpha = {alpha}")
-        print("--------------------------------")
-
-        # Zaznamo zacetni cas racunanja
-        cas_zacetek = time.perf_counter()
-
-        # Poišcemo najvecji indeks in ekstremalna drevesa
-        najvecji_indeks, najboljsa_drevesa = poisci_maksimum(
-            n, delta, alpha
-        )
-
-        # Izmerimo cas iskanja maksimuma
-        cas_konec = time.perf_counter()
-        cas_sekund = cas_konec - cas_zacetek
-
-        # Narise in shrani vsa ekstremalna drevesa
-        narisi_drevesa(
-            n, delta, alpha, najboljsa_drevesa
-        )
-
-        # Pripravimo vrstico za CSV
-        vrstica = pripravi_vrstico(
-            n,
-            delta,
-            alpha,
-            najvecji_indeks,
-            najboljsa_drevesa,
-            cas_sekund
-        )
-
-        # Shranimo rezultat v zgodovino
+        vrstica = pripravi_vrstico(n, delta, alpha, najvecji_indeks,
+                                   najboljsa_drevesa, cas, stevilo, razredi)
+        vrstice.append(vrstica)
         shrani_v_zgodovino(vrstica)
+        rezultati.append((alpha, najvecji_indeks, len(najboljsa_drevesa)))
 
-        # Posodobimo aktualne rezultate
-        shrani_aktualni_rezultat(vrstica)
+        print(f"Alpha: {alpha:.3f}")
+        print(f"Največji indeks: {najvecji_indeks}")
+        print(f"Število ekstremalnih dreves: {len(najboljsa_drevesa)}")
+        print(f"Hipoteza: {all(preveri_hipotezo(G, delta) for G in najboljsa_drevesa)}")
 
-        # Dodamo rezultat v seznam
-        rezultati.append((
-            alpha,
-            najvecji_indeks,
-            len(najboljsa_drevesa)
-        ))
+        
 
-        print(f"Najvecji indeks: {najvecji_indeks}")
-        print(f"Stevilo ekstremalnih dreves: {len(najboljsa_drevesa)}")
-        print(f"Cas racunanja: {cas_sekund:.2f} sekund")
+    # Tabelo shranimo pred risanjem, da rezultatov ne izgubimo.
+    shrani_aktualne_rezultate(vrstice)
+    for i, alpha in enumerate(alfe):
+        narisi_drevesa(n, delta, alpha, drevesa[i])
+
+    print(f"n = {n} | Skupni čas iskanja za vse alfe: {cas:.2f} sekund")
 
     return rezultati
+
+    

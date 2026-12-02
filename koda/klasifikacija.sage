@@ -17,12 +17,14 @@ def stopnje_na_povezavah(G):
     # Zacetni seznam parov stopenj
     pari = []
 
+    stopnje = {v: G.degree(v) for v in G}
+
     # Pregledamo vse povezave grafa
     for u, v in G.edges(labels=False):
 
         # Dolocimo stopnji krajišč povezave
-        du = G.degree(u)
-        dv = G.degree(v)
+        du = stopnje[u]
+        dv = stopnje[v]
 
         # Par stopenj zapisemo v narascajocem vrstnem redu
         par = tuple(sorted((du, dv)))
