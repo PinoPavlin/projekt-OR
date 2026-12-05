@@ -7,5 +7,5 @@ alfe = [0.001, 0.01, 0.02, 0.03, 0.04,
         0.6, 0.65, 0.7, 0.75, 0.8,
         0.85, 0.9, 0.95, 0.99]
 
-for n in range(24,25):
+for n in range(26, 29):
     analiza_in_risanje(n, 5, alfe)

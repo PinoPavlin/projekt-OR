@@ -1,7 +1,7 @@
 # ============================================================
 # GLAVNI PROGRAM
 # ============================================================
-
+from datetime import datetime
 
 load("koda/sombor.sage")
 load("koda/generiranje.sage")
@@ -18,6 +18,7 @@ def glavni_program(n, delta, alfa_vrednosti):
 
 def analiza_in_risanje(n, delta, alfa_vrednosti):
 
+    print(datetime.now().strftime("%H:%M:%S"))
     print(f"\n---------------\nn = {n}\n---------------\n")
 
     alfe = list(alfa_vrednosti)
