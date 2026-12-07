@@ -23,7 +23,7 @@ for n in range(24, 25):
 # n = 21 | Skupni čas iskanja za vse alfe: 21.63 sekund
 # n = 22 | Skupni čas iskanja za vse alfe: 64.03 sekund
 # n = 23 | Skupni čas iskanja za vse alfe: 183.60 sekund
-# 
+# n = 24 | Skupni čas iskanja za vse alfe: 515.46 sekund
 # 
 # 
 # 
