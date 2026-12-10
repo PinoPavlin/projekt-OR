@@ -16,7 +16,7 @@ alfe = [0.001, 0.01, 0.02, 0.03, 0.04,
         0.85, 0.9, 0.95, 0.99]
 
 # n = 21 do 23 najprej; nato razpon povecamo (npr. range(24, 26)).
-for n in range(24, 25):
+for n in range(27, 28):
     analiza_in_risanje_vzporedno(n, DELTA, alfe, PROCESI)
 
 
@@ -24,6 +24,6 @@ for n in range(24, 25):
 # n = 22 | Skupni čas iskanja za vse alfe: 64.03 sekund
 # n = 23 | Skupni čas iskanja za vse alfe: 183.60 sekund
 # n = 24 | Skupni čas iskanja za vse alfe: 515.46 sekund
-# 
-# 
+# n = 25 | Skupni čas iskanja za vse alfe: 1286.10 sekund
+# n = 26 | Skupni čas iskanja za vse alfe: 4007.34 sekund
 # 
