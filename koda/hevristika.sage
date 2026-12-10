@@ -137,5 +137,5 @@ def analiza_hevristike(n, delta, alfa_vrednosti, ponovitve, koraki):
                   f"cas = {cas:.3f} s | hipoteza = {hipoteza}", flush=True)
             for i, G in enumerate(drevesa, start=1):
                 oznake = {v: str(G.degree(v)) for v in G}
-                G.plot(vertex_labels=oznake, figsize=70).save(
+                G.plot(vertex_labels=oznake, figsize=22).save(
                     os.path.join(mapa, f'drevo_alpha_{alpha}_{i}.png'))
