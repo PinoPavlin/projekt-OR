@@ -1,0 +1,166 @@
+
+Zacetek: 00:55:57
+---------------- n = 24 ----------------
+Delta = 7, ponovitve = 300, koraki = 3000
+
+alpha = 0.001 | indeks = 23.090 | drevesa = 1 | pregledanih = 515738 | cas = 109.757 s | hipoteza = True
+alpha = 0.010 | indeks = 23.916 | drevesa = 1 | pregledanih = 515747 | cas = 124.061 s | hipoteza = True
+alpha = 0.050 | indeks = 27.963 | drevesa = 1 | pregledanih = 515854 | cas = 140.901 s | hipoteza = True
+alpha = 0.100 | indeks = 34.002 | drevesa = 1 | pregledanih = 515659 | cas = 121.794 s | hipoteza = True
+alpha = 0.200 | indeks = 50.294 | drevesa = 1 | pregledanih = 515898 | cas = 119.726 s | hipoteza = True
+alpha = 0.300 | indeks = 74.432 | drevesa = 1 | pregledanih = 516070 | cas = 130.179 s | hipoteza = True
+alpha = 0.400 | indeks = 110.215 | drevesa = 1 | pregledanih = 516610 | cas = 130.599 s | hipoteza = True
+alpha = 0.500 | indeks = 163.284 | drevesa = 1 | pregledanih = 515556 | cas = 131.608 s | hipoteza = True
+alpha = 0.600 | indeks = 242.029 | drevesa = 1 | pregledanih = 515913 | cas = 133.430 s | hipoteza = True
+alpha = 0.700 | indeks = 358.927 | drevesa = 1 | pregledanih = 516725 | cas = 132.810 s | hipoteza = True
+alpha = 0.800 | indeks = 532.543 | drevesa = 1 | pregledanih = 516438 | cas = 132.962 s | hipoteza = True
+alpha = 0.900 | indeks = 790.514 | drevesa = 1 | pregledanih = 516326 | cas = 134.245 s | hipoteza = True
+alpha = 0.990 | indeks = 1128.452 | drevesa = 1 | pregledanih = 516348 | cas = 138.246 s | hipoteza = True
+
+Zacetek: 01:24:00
+---------------- n = 30 ----------------
+Delta = 7, ponovitve = 300, koraki = 3000
+
+alpha = 0.001 | indeks = 29.115 | drevesa = 1 | pregledanih = 526366 | cas = 154.712 s | hipoteza = True
+alpha = 0.010 | indeks = 30.167 | drevesa = 1 | pregledanih = 525327 | cas = 157.109 s | hipoteza = True
+alpha = 0.050 | indeks = 35.322 | drevesa = 1 | pregledanih = 526029 | cas = 162.117 s | hipoteza = True
+alpha = 0.100 | indeks = 43.027 | drevesa = 1 | pregledanih = 525793 | cas = 170.699 s | hipoteza = True
+alpha = 0.200 | indeks = 63.860 | drevesa = 1 | pregledanih = 525131 | cas = 164.139 s | hipoteza = True
+alpha = 0.300 | indeks = 94.814 | drevesa = 1 | pregledanih = 526057 | cas = 175.532 s | hipoteza = True
+alpha = 0.400 | indeks = 140.818 | drevesa = 1 | pregledanih = 525930 | cas = 168.765 s | hipoteza = True
+alpha = 0.500 | indeks = 209.214 | drevesa = 1 | pregledanih = 525793 | cas = 177.770 s | hipoteza = True
+alpha = 0.600 | indeks = 310.934 | drevesa = 1 | pregledanih = 525962 | cas = 180.727 s | hipoteza = True
+alpha = 0.700 | indeks = 462.263 | drevesa = 1 | pregledanih = 526303 | cas = 184.893 s | hipoteza = True
+alpha = 0.800 | indeks = 687.471 | drevesa = 1 | pregledanih = 526407 | cas = 183.203 s | hipoteza = True
+alpha = 0.900 | indeks = 1022.735 | drevesa = 1 | pregledanih = 526192 | cas = 183.617 s | hipoteza = True
+alpha = 0.990 | indeks = 1462.659 | drevesa = 1 | pregledanih = 525203 | cas = 178.617 s | hipoteza = True
+
+Zacetek: 02:01:25
+---------------- n = 40 ----------------
+Delta = 7, ponovitve = 300, koraki = 3000
+
+alpha = 0.001 | indeks = 39.155 | drevesa = 5 | pregledanih = 536812 | cas = 218.410 s | hipoteza = True
+alpha = 0.010 | indeks = 40.582 | drevesa = 5 | pregledanih = 536651 | cas = 218.008 s | hipoteza = True
+alpha = 0.050 | indeks = 47.578 | drevesa = 6 | pregledanih = 536698 | cas = 228.745 s | hipoteza = True
+alpha = 0.100 | indeks = 58.047 | drevesa = 7 | pregledanih = 536224 | cas = 237.502 s | hipoteza = True
+alpha = 0.200 | indeks = 86.425 | drevesa = 5 | pregledanih = 536875 | cas = 229.088 s | hipoteza = True
+alpha = 0.300 | indeks = 128.724 | drevesa = 6 | pregledanih = 535909 | cas = 220.539 s | hipoteza = True
+alpha = 0.400 | indeks = 191.797 | drevesa = 4 | pregledanih = 536448 | cas = 200.523 s | hipoteza = True
+alpha = 0.500 | indeks = 285.891 | drevesa = 6 | pregledanih = 536151 | cas = 200.825 s | hipoteza = True
+alpha = 0.600 | indeks = 426.326 | drevesa = 5 | pregledanih = 536958 | cas = 205.692 s | hipoteza = True
+alpha = 0.700 | indeks = 636.026 | drevesa = 6 | pregledanih = 535864 | cas = 205.132 s | hipoteza = True
+alpha = 0.800 | indeks = 949.315 | drevesa = 6 | pregledanih = 535705 | cas = 219.285 s | hipoteza = True
+alpha = 0.900 | indeks = 1417.611 | drevesa = 4 | pregledanih = 536257 | cas = 209.871 s | hipoteza = True
+alpha = 0.990 | indeks = 2034.599 | drevesa = 4 | pregledanih = 535318 | cas = 211.176 s | hipoteza = True
+
+Zacetek: 02:48:27
+---------------- n = 50 ----------------
+Delta = 7, ponovitve = 300, koraki = 3000
+
+alpha = 0.001 | indeks = 49.197 | drevesa = 13 | pregledanih = 544005 | cas = 246.308 s | hipoteza = True
+alpha = 0.010 | indeks = 51.004 | drevesa = 9 | pregledanih = 544725 | cas = 239.653 s | hipoteza = True
+alpha = 0.050 | indeks = 59.877 | drevesa = 8 | pregledanih = 544072 | cas = 245.043 s | hipoteza = True
+alpha = 0.100 | indeks = 73.180 | drevesa = 9 | pregledanih = 543445 | cas = 240.290 s | hipoteza = True
+alpha = 0.200 | indeks = 109.355 | drevesa = 12 | pregledanih = 543366 | cas = 239.621 s | hipoteza = True
+alpha = 0.300 | indeks = 163.512 | drevesa = 9 | pregledanih = 543219 | cas = 241.947 s | hipoteza = True
+alpha = 0.400 | indeks = 244.646 | drevesa = 12 | pregledanih = 544562 | cas = 246.281 s | hipoteza = True
+alpha = 0.500 | indeks = 366.281 | drevesa = 13 | pregledanih = 544133 | cas = 253.575 s | hipoteza = True
+alpha = 0.600 | indeks = 548.774 | drevesa = 10 | pregledanih = 544030 | cas = 252.493 s | hipoteza = True
+alpha = 0.700 | indeks = 822.787 | drevesa = 11 | pregledanih = 544029 | cas = 262.053 s | hipoteza = True
+alpha = 0.800 | indeks = 1234.548 | drevesa = 8 | pregledanih = 544239 | cas = 247.839 s | hipoteza = True
+alpha = 0.900 | indeks = 1853.823 | drevesa = 10 | pregledanih = 542909 | cas = 246.816 s | hipoteza = True
+alpha = 0.990 | indeks = 2674.691 | drevesa = 9 | pregledanih = 543529 | cas = 258.215 s | hipoteza = True
+
+Zacetek: 03:42:36
+---------------- n = 60 ----------------
+Delta = 7, ponovitve = 300, koraki = 3000
+
+alpha = 0.001 | indeks = 59.235 | drevesa = 1 | pregledanih = 550242 | cas = 292.965 s | hipoteza = True
+alpha = 0.010 | indeks = 61.399 | drevesa = 1 | pregledanih = 547966 | cas = 289.680 s | hipoteza = True
+alpha = 0.050 | indeks = 72.012 | drevesa = 1 | pregledanih = 548559 | cas = 284.578 s | hipoteza = True
+alpha = 0.100 | indeks = 87.904 | drevesa = 1 | pregledanih = 549421 | cas = 281.223 s | hipoteza = True
+alpha = 0.200 | indeks = 131.037 | drevesa = 1 | pregledanih = 549406 | cas = 280.140 s | hipoteza = True
+alpha = 0.300 | indeks = 195.183 | drevesa = 4 | pregledanih = 549320 | cas = 285.869 s | hipoteza = True
+alpha = 0.400 | indeks = 291.221 | drevesa = 1 | pregledanih = 549212 | cas = 284.385 s | hipoteza = True
+alpha = 0.500 | indeks = 434.813 | drevesa = 2 | pregledanih = 549110 | cas = 289.541 s | hipoteza = True
+alpha = 0.600 | indeks = 650.634 | drevesa = 2 | pregledanih = 548532 | cas = 285.416 s | hipoteza = True
+alpha = 0.700 | indeks = 972.656 | drevesa = 1 | pregledanih = 548852 | cas = 284.097 s | hipoteza = True
+alpha = 0.800 | indeks = 1454.965 | drevesa = 1 | pregledanih = 549319 | cas = 283.284 s | hipoteza = True
+alpha = 0.900 | indeks = 2177.833 | drevesa = 1 | pregledanih = 549222 | cas = 283.311 s | hipoteza = True
+alpha = 0.990 | indeks = 3132.744 | drevesa = 1 | pregledanih = 549213 | cas = 281.554 s | hipoteza = True
+
+Zacetek: 04:44:28
+---------------- n = 70 ----------------
+Delta = 7, ponovitve = 300, koraki = 3000
+
+alpha = 0.001 | indeks = 69.276 | drevesa = 1 | pregledanih = 553895 | cas = 312.283 s | hipoteza = True
+
+Zacetek: 07:51:15
+---------------- n = 70 ----------------
+Delta = 7, ponovitve = 300, koraki = 3000
+
+alpha = 0.001 | indeks = 69.276 | drevesa = 1 | pregledanih = 553282 | cas = 295.470 s | hipoteza = True
+alpha = 0.010 | indeks = 71.811 | drevesa = 1 | pregledanih = 553531 | cas = 294.435 s | hipoteza = False
+alpha = 0.050 | indeks = 84.267 | drevesa = 1 | pregledanih = 552912 | cas = 301.991 s | hipoteza = True
+alpha = 0.100 | indeks = 102.892 | drevesa = 1 | pregledanih = 553920 | cas = 301.947 s | hipoteza = False
+alpha = 0.200 | indeks = 153.602 | drevesa = 1 | pregledanih = 554331 | cas = 295.456 s | hipoteza = True
+alpha = 0.300 | indeks = 229.136 | drevesa = 1 | pregledanih = 553497 | cas = 304.651 s | hipoteza = False
+alpha = 0.400 | indeks = 342.209 | drevesa = 2 | pregledanih = 553839 | cas = 294.162 s | hipoteza = False
+alpha = 0.500 | indeks = 510.540 | drevesa = 3 | pregledanih = 554016 | cas = 298.707 s | hipoteza = True
+alpha = 0.600 | indeks = 761.592 | drevesa = 2 | pregledanih = 553635 | cas = 303.267 s | hipoteza = False
+alpha = 0.700 | indeks = 1143.579 | drevesa = 1 | pregledanih = 554867 | cas = 346.374 s | hipoteza = True
+alpha = 0.800 | indeks = 1713.677 | drevesa = 2 | pregledanih = 554616 | cas = 384.650 s | hipoteza = True
+alpha = 0.900 | indeks = 2572.709 | drevesa = 1 | pregledanih = 553786 | cas = 363.564 s | hipoteza = True
+alpha = 0.990 | indeks = 3704.684 | drevesa = 1 | pregledanih = 553703 | cas = 377.839 s | hipoteza = True
+
+Zacetek: 09:07:16
+---------------- n = 70 ----------------
+Delta = 7, ponovitve = 600, koraki = 3000
+
+alpha = 0.001 | indeks = 69.276 | drevesa = 1 | pregledanih = 1108861 | cas = 644.064 s | hipoteza = False
+alpha = 0.010 | indeks = 71.811 | drevesa = 2 | pregledanih = 1107959 | cas = 692.232 s | hipoteza = False
+alpha = 0.050 | indeks = 84.267 | drevesa = 1 | pregledanih = 1108631 | cas = 675.408 s | hipoteza = True
+alpha = 0.100 | indeks = 102.892 | drevesa = 1 | pregledanih = 1106723 | cas = 646.108 s | hipoteza = False
+alpha = 0.200 | indeks = 153.507 | drevesa = 1 | pregledanih = 1107782 | cas = 654.108 s | hipoteza = False
+alpha = 0.300 | indeks = 229.350 | drevesa = 1 | pregledanih = 1106823 | cas = 651.497 s | hipoteza = True
+alpha = 0.400 | indeks = 341.550 | drevesa = 7 | pregledanih = 1106918 | cas = 679.991 s | hipoteza = True
+
+Zacetek: 10:41:31
+---------------- n = 70 ----------------
+Delta = 7, ponovitve = 100, koraki = 8000
+
+alpha = 0.001 | indeks = 69.276 | drevesa = 8 | pregledanih = 478088 | cas = 270.226 s | hipoteza = True
+alpha = 0.010 | indeks = 71.814 | drevesa = 4 | pregledanih = 477483 | cas = 285.814 s | hipoteza = True
+alpha = 0.050 | indeks = 84.267 | drevesa = 5 | pregledanih = 478156 | cas = 273.194 s | hipoteza = True
+alpha = 0.100 | indeks = 102.924 | drevesa = 2 | pregledanih = 477620 | cas = 265.294 s | hipoteza = True
+alpha = 0.200 | indeks = 153.602 | drevesa = 5 | pregledanih = 477690 | cas = 263.897 s | hipoteza = True
+alpha = 0.300 | indeks = 229.350 | drevesa = 7 | pregledanih = 477594 | cas = 266.322 s | hipoteza = True
+alpha = 0.400 | indeks = 342.635 | drevesa = 3 | pregledanih = 477274 | cas = 264.206 s | hipoteza = True
+alpha = 0.500 | indeks = 512.165 | drevesa = 3 | pregledanih = 476880 | cas = 268.081 s | hipoteza = True
+alpha = 0.600 | indeks = 766.026 | drevesa = 9 | pregledanih = 478185 | cas = 275.486 s | hipoteza = True
+alpha = 0.700 | indeks = 1146.419 | drevesa = 3 | pregledanih = 477758 | cas = 281.713 s | hipoteza = True
+alpha = 0.800 | indeks = 1716.808 | drevesa = 5 | pregledanih = 477766 | cas = 290.932 s | hipoteza = True
+alpha = 0.900 | indeks = 2572.709 | drevesa = 2 | pregledanih = 478197 | cas = 281.709 s | hipoteza = True
+alpha = 0.990 | indeks = 3704.684 | drevesa = 4 | pregledanih = 477337 | cas = 274.103 s | hipoteza = True
+
+Zacetek: 11:41:11
+---------------- n = 100 ----------------
+Delta = 7, ponovitve = 100, koraki = 8000
+
+alpha = 0.001 | indeks = 99.397 | drevesa = 1 | pregledanih = 483614 | cas = 361.864 s | hipoteza = False
+alpha = 0.010 | indeks = 103.046 | drevesa = 1 | pregledanih = 484480 | cas = 363.591 s | hipoteza = True
+alpha = 0.050 | indeks = 120.943 | drevesa = 1 | pregledanih = 484347 | cas = 373.726 s | hipoteza = False
+alpha = 0.100 | indeks = 147.770 | drevesa = 1 | pregledanih = 484508 | cas = 371.785 s | hipoteza = False
+alpha = 0.200 | indeks = 220.779 | drevesa = 1 | pregledanih = 483664 | cas = 370.718 s | hipoteza = True
+alpha = 0.300 | indeks = 329.976 | drevesa = 1 | pregledanih = 483538 | cas = 371.720 s | hipoteza = True
+alpha = 0.400 | indeks = 493.047 | drevesa = 2 | pregledanih = 483045 | cas = 369.045 s | hipoteza = False
+alpha = 0.500 | indeks = 737.641 | drevesa = 2 | pregledanih = 484120 | cas = 407.558 s | hipoteza = False
+
+Zacetek: 12:34:15
+---------------- n = 100 ----------------
+Delta = 7, ponovitve = 100, koraki = 12000
+
+alpha = 0.001 | indeks = 99.397 | drevesa = 4 | pregledanih = 717957 | cas = 571.204 s | hipoteza = True
+alpha = 0.010 | indeks = 103.043 | drevesa = 4 | pregledanih = 719276 | cas = 572.741 s | hipoteza = False
+alpha = 0.050 | indeks = 120.943 | drevesa = 2 | pregledanih = 718728 | cas = 568.186 s | hipoteza = False
+alpha = 0.100 | indeks = 147.802 | drevesa = 4 | pregledanih = 719657 | cas = 642.059 s | hipoteza = True
