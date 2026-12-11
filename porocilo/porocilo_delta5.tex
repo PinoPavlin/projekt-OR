@@ -1,0 +1,216 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[slovene]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,booktabs,float}
+\usepackage[margin=2.3cm]{geometry}
+
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt}
+
+\newcommand{\drevo}[1]{%
+    \begin{minipage}{0.235\linewidth}
+        \centering
+        \includegraphics[
+            width=\linewidth,
+            height=2.2cm,
+            keepaspectratio
+        ]{../projekt-OR/rezultati/grafi/delta_5/n_#1/drevo_n#1_delta5_alpha0.500000000000000_1.png}
+
+        \small $n=#1$
+    \end{minipage}
+}
+
+\begin{document}
+
+\section{Rezultati za $\Delta=5$}
+
+\subsection{Sistematično iskanje}
+
+Sistematično iskanje smo izvedli za
+$n \in \{9,\ldots,28\}$.
+Za vsak $n$ smo obravnavali 29 različnih vrednosti parametra
+$\alpha$: $0{,}001$, vrednosti od $0{,}01$ do $0{,}10$
+s korakom $0{,}01$, od $0{,}15$ do $0{,}95$ s korakom
+$0{,}05$ ter $0{,}99$. Tako smo zajeli vrednosti blizu
+obeh robov intervala $(0,1)$ in več vmesnih vrednosti.
+
+V okolju SageMath smo s programom \texttt{geng}
+generirali vsa neizomorfna drevesa z maksimalno stopnjo vozlišča
+največ 5 in izločili tista z manjšo maksimalno stopnjo.
+Drevesa smo razvrstili v razrede glede na multimnožice
+neurejenih parov stopenj krajišč povezav. Ker imajo
+drevesa istega razreda enak Somborjev indeks za vsak
+$\alpha$, smo indeks izračunali le ob prvem pojavu
+posameznega razreda. Tako je zadostoval en prehod
+skozi vsa drevesa za vseh 29 vrednosti $\alpha$.
+
+
+
+Skupno je program pregledal 1 195 063 152 neizomorfnih
+dreves. Število dreves in čas izvajanja z večanjem
+$n$ naraščata približno eksponentno. Pri $n=25$
+je iskanje trajalo približno 65 minut, pri $n=28$
+pa 30,4 ure. Razvrščanje v razrede je bistveno
+zmanjšalo število potrebnih izračunov indeksa:
+pri $n=28$ je bilo razredov približno 1510-krat manj
+kot dreves.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{rrrrr}
+        \toprule
+        $n$ & Št. dreves & Št. razredov &
+        Čas (s) & Št. ekstremalnih dreves\\
+        \midrule
+        9  & 7           & 7       & 0,024      & 1 \\
+        14 & 775         & 375     & 0,089      & 1 \\
+        18 & 36 893      & 4 786   & 3,30       & 2 \\
+        22 & 1 893 297   & 38 906  & 177,09     & 3 \\
+        25 & 37 468 889  & 150 078 & 3 891,61   & 1 \\
+        28 & 756 534 741 & 501 146 & 109 392,68 & 7 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Izbrani rezultati sistematičnega iskanja.
+    Čas je skupen za vseh 29 vrednosti $\alpha$.}
+    \label{tab:sistematicno5}
+\end{table}
+
+Kljub klasifikaciji moramo pri sistematičnem iskanju
+pregledati vsako generirano drevo, zato zaradi hitre
+rasti števila dreves postane iskanje pri večjih $n$
+časovno neizvedljivo.
+
+\subsection{Struktura ekstremalnih dreves pri sistematičnem iskanju}
+
+Pri vseh 580 sistematično preverjenih kombinacijah
+$(n,\alpha)$ je veljala hipoteza, da imajo ekstremalna
+drevesa največ eno vozlišče stopnje, različne od 1 in 5.
+Za vsak $n$ smo dobili natanko en ekstremalni razred,
+ki se s spreminjanjem $\alpha$ ni spreminjal.
+Posamezen razred lahko vsebuje več neizomorfnih dreves:
+pri $n=18$ smo na primer dobili dve ekstremalni drevesi,
+pri $n=28$ pa sedem.
+
+Pri ekstremalnih drevesih je možno opaziti vzorec.
+Ko število vozlišč povečamo za štiri, dobimo eno dodatno
+vozlišče stopnje 5. Število vozlišč stopnje 5 lahko
+izračunamo po formuli $\left\lfloor (n-2)/4 \right\rfloor$.
+Poleg teh vozlišč in listov ima drevo največ eno
+vozlišče stopnje 2, 3 ali 4. Njegova stopnja se z
+večanjem $n$ ponavlja v zaporedju 2, 3, 4, nato pa
+dobimo drevo brez takega vozlišča. Opazili smo tudi,
+da je to vozlišče, kadar obstaja, povezano s čim več
+vozlišči stopnje 5.
+
+Opazimo torej ponavljajoč
+se vzorec stopenj s periodo štiri.
+
+\begin{figure}[H]
+    \centering
+    \drevo{14}\hfill
+    \drevo{15}\hfill
+    \drevo{16}\hfill
+    \drevo{17}
+\end{figure}
+\begin{figure}[H]
+    \vspace{2pt}
+
+    \drevo{18}\hfill
+    \drevo{19}\hfill
+    \drevo{20}\hfill
+    \drevo{21}
+
+    \caption{\small Izbrana ekstremalna drevesa
+    pri $\alpha=0{,}5$ za osem zaporednih vrednosti $n$.}
+    \label{fig:drevesa5}
+\end{figure}
+
+Ekstremalna drevesa so močno razvejana, saj ima
+večina notranjih vozlišč maksimalno stopnjo 5.
+Njihova oblika kljub temu ni nujno enolično
+določena. Vozlišča stopnje 5 so lahko razporejena
+v verigo ali bolj razvejano strukturo, ne da bi
+se vrednost Somborjevega indeksa spremenila,
+če se ohrani multimnožica parov stopenj
+krajišč povezav.
+
+
+Iz opažene strukture ekstremalnih dreves lahko
+pojasnimo tudi rast Somborjevega indeksa.
+Pri povečanju števila vozlišč za štiri se pri
+dovolj velikih drevesih število povezav med
+vozlišči stopenj 1 in 5 poveča za tri, število
+povezav med vozlišči stopnje 5 pa za ena.
+Pri fiksnem $\alpha$ je ta prirastek konstanten,
+kar pojasnjuje približno linearno rast
+Somborjevega indeksa v odvisnosti od $n$.
+
+
+\subsection{Hevristično iskanje}
+
+Pri večjih $n$ smo uporabili hevristično iskanje.
+Začetno naključno drevo smo zgradili iz zvezde
+s petimi listi in ji postopoma dodajali vozlišča.
+Nato smo naključno premikali liste ali veje ter
+sprejeli spremembe, ki so ohranile drevesno strukturo
+in maksimalno stopnjo 5 ter povečale vrednost indeksa.
+Postopek smo ponavljali iz različnih začetnih dreves
+in shranili najboljše najdene rešitve.
+
+Za $n=30,40,50$ smo uporabili vseh 29 vrednosti
+$\alpha$, za $n=60,70,100$ pa zaradi daljšega časa
+izvajanja deset vrednosti: $0{,}001;\ 0{,}01;\ 0{,}05;\ 0{,}1;\ 0{,}25;\
+0{,}45;\ 0{,}6;\ 0{,}75;\ 0{,}9;\ 0{,}99$.
+
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{rrrrrr}
+        \toprule
+        $n$ & Št. $\alpha$ & Ponovitve & Koraki &
+        Povp. št. pregledov & Povp. čas (s) \\
+        \midrule
+        30  & 29 & 100 & 1000 & 63 843  & 15,15 \\
+        40  & 29 & 100 & 1000 & 64 902  & 32,87 \\
+        50  & 29 & 100 & 5000 & 314 863 & 113,54 \\
+        60  & 10 & 100 & 5000 & 317 107 & 142,59 \\
+        70  & 10 & 100 & 5000 & 318 526 & 155,93 \\
+        100 & 10 & 100 & 7000 & 448 081 & 313,81 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Rezultati hevrističnega iskanja pri
+    različnih nastavitvah algoritma.
+    Čas in število pregledov sta povprečji na
+    posamezno vrednost $\alpha$.}
+    \label{tab:hevristika5}
+\end{table}
+
+Pri prvotnem hevrističnem iskanju z večanjem $n$
+nismo vedno dobili dreves, ki izpolnjujejo hipotezo.
+Zato smo povečali število korakov posamezne ponovitve,
+s čimer smo omogočili daljše izboljševanje dreves.
+Pri $n=50$ se je s povečanjem števila korakov
+s 1000 na 5000 število vrednosti parametra $\alpha$,
+pri katerih je veljala hipoteza, povečalo s 16 na 29,
+povprečni čas izvajanja pa s 23,23 na 113,54 sekunde.
+
+Po izboljšavi hevristike so pri vseh 117 kombinacijah
+parametrov vsa najboljša najdena drevesa izpolnjevala
+hipotezo.
+
+Rezultati obeh metod tako podpirajo domnevo,
+da imajo ekstremalna drevesa največ eno vozlišče
+stopnje, različne od 1 in 5, ter da ekstremalni
+razredi niso odvisni od parametra $\alpha$.
+Opaženi strukturni vzorec smo pri hevrističnem
+iskanju zaznali vse do $n=100$. Ker hevristično
+iskanje ne zagotavlja doseganja globalnega maksimuma,
+rezultati ne predstavljajo splošnega dokaza hipoteze.
+
+
+\end{document}
