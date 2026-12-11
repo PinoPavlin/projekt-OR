@@ -25,10 +25,29 @@ Poskušal sem izboljšati hevristiko s spreminjanjem nastavitev:
 - **300 ponovitev × 3000 korakov:** pri n = 70 je pri več vrednostih α obtičala v lokalnem maksimumu.
 - **600 ponovitev × 3000 korakov:** pri α = 0,01 in 0,1 sem dobil enaki vrednosti kot pri 300 ponovitvah, torej več ponovitev ni pomagalo.
 - **100 ponovitev × 6000 korakov:** pri α = 0,01 in 0,1 je našla natančno pravo vrednost (71,814 in 102,924). Pomagalo je torej število korakov, ne ponovitev.
-- Končni zagon pri n = 70** s 100 ponovitev in 8000 koraki je vrnil `hipoteza = True` pri vseh α.
+- Končni zagon pri n = 70: s 100 ponovitev in 8000 koraki je vrnil `hipoteza = True` pri vseh α.
 - n = 100: Pri 100 ponovitvah in 12.000 korakih je hevristika uspela izračunati samo prve tri vrednosti α, nato se je WSL sesul zaradi pomanjkanja pomnilnika. Pri α = 0,01 in 0,05 je našla drevesi, ki ne izpolnjujeta hipoteze. Zato sem tudi pri n = 100 natančno preveril najboljša drevesa znotraj razreda, ki hipotezo izpolnjuje. Pri α = 0,01, 0,05, 0,1 in 0,4 so bila ta drevesa boljša od rešitev, ki jih je našla hevristika. Pri α = 0,1 in 0,4 sem uporabil rezultate starejšega zagona s 8000 koraki. To kaže, da hevristika tudi pri n = 100 ni zanesljivo našla optimuma.
 
-Pri n ≥ 30 sem uporabljal 13 vrednosti α med 0,001 in 0,99. Rezultate sem sproti beležil v `log_hevristika7.txt`.
+### Povzetek rezultatov hevrističnega iskanja
+
+| n | Št. vrednosti α | Ponovitve | Koraki | Povp. št. pregledov | Povp. čas (s) | Največ št. najboljših dreves |
+|---:|---:|---:|---:|---:|---:|---:|
+| 24 | 13 | 300 | 3000 | 516.068 | 129,26 | 1 |
+| 30 | 13 | 300 | 3000 | 525.884 | 172,45 | 1 |
+| 40 | 13 | 300 | 3000 | 536.298 | 215,75 | 7 |
+| 50 | 13 | 300 | 3000 | 543.866 | 247,70 | 13 |
+| 60 | 13 | 300 | 3000 | 549.106 | 285,08 | 4 |
+| 70 | 13 | 300 | 3000 | 553.841 | 320,19 | 3 |
+| 70 | 7 | 600 | 3000 | 1.107.671 | 663,34 | 7 |
+| 70 | 13 | 100 | 8000 | 477.694 | 273,92 | 9 |
+| 100 | 8 | 100 | 8000 | 483.914 | 373,75 | 2 |
+| 100 | 4 | 100 | 12000 | 718.904 | 588,55 | 4 |
+
+*Pri n = 70 s 600 ponovitvami in pri n = 100 sta prikazana samo delno izvedena zagona, zato je število vrednosti α manjše od 13.*
+
+*Povprečno število pregledov in povprečni čas sta izračunana glede na število dejansko izvedenih vrednosti α. Zadnji stolpec prikazuje največje število medsebojno neizomorfnih najboljših dreves, najdenih pri eni vrednosti α.*
+
+ Rezultate sem sproti beležil v `log_hevristika7.txt`.
 
 ## 3. Ugotovitve
 
