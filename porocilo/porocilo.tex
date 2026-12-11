@@ -1,0 +1,121 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[slovene]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% Rdeče označeno besedilo = podatek, ki ga mora avtor še dopolniti.
+\newcommand{\ZAP}[1]{\textcolor{red}{\textbf{[#1]}}}
+
+\title{\vspace{-1.2cm}\textbf{Posplošeni Somborjev indeks: drevesa z največjo vrednostjo\\ pri $\alpha\in(0,1)$ in $\Delta=6$}}
+\author{\ZAP{ime in priimek} \\ {\small Finančni praktikum / Operacijske raziskave, FMF, 2026/27}}
+\date{\vspace{-0.6cm}}
+
+\begin{document}
+\maketitle
+
+\section{Problem}
+Za graf $G$ je posplošeni Somborjev indeks
+$SO_\alpha(G)=\sum_{uv\in E(G)}\bigl(d_G(u)^2+d_G(v)^2\bigr)^{\alpha}$.
+Iščemo drevesa na $n$ vozliščih z največjo stopnjo $\Delta=6$, ki ga maksimizirajo za
+$\alpha\in(0,1)$. Za $\Delta=3,4$ je znano, da imajo ekstremalna drevesa kvečjemu eno vozlišče
+stopnje, ki ni $1$ ali $\Delta$; preverjamo, ali to velja tudi pri $\Delta=6$ (v tabelah
+\emph{hipoteza}). Ker vrednost indeksa odvisi le od multimnožice parov stopenj krajišč povezav,
+drevesa razvrstimo v razrede po tej multimnožici; tako so izenačitve zaznane brez numeričnih napak.
+
+\section{Metode}
+\textbf{Sistematično iskanje.} Drevesa generiramo s programom \texttt{geng -c -D6 $n$ $(n{-}1){:}(n{-}1)$}
+v SageMathu, obdržimo tista z največjo stopnjo natanko $6$, jih razvrstimo v razrede in za 29 vrednosti
+$\alpha\in\{0{,}001,\dots,0{,}99\}$ (vključno z vrednostmi blizu $0$ in $1$) poiščemo razrede z največjim
+indeksom. Začnemo pri $n=2\Delta-1=11$. Skupna koda (\texttt{koda/}) je parametrizirana z $\Delta$, zato
+je za $\Delta=6$ bilo treba dodati le zaganjalnike. Delo je potekalo na veji \texttt{delta6} repozitorija
+\url{https://github.com/PinoPavlin/projekt-OR}.
+
+\textbf{Vzporedno računanje.} Ker število dreves raste približno 2,5-krat pri vsakem povečanju $n$,
+smo iskanje razdelili na 80 delov z možnostjo \texttt{geng res/mod}, ki jih obdeluje 10 procesov (računalnik
+ima 12 jeder). Test \texttt{test\_vzporedno.sage} primerja vzporedno in navadno različico (število dreves
+in razredov, maksimume, ekstremna drevesa) na $n=16$.
+
+\textbf{Hevristično iskanje.} Za večje $n$ uporabimo vzpenjanje (\emph{hill climbing}) z ponovnimi zagoni:
+začnemo z naključnim drevesom z največjo stopnjo $6$, nato premikamo naključen list ali celo vejo
+(drevo in največja stopnja ostaneta ohranjena) in sprejmemo le premik, ki indeks poveča. Vsakič
+uporabimo 100 ponovitev; obravnavani $n\in\{16,30,40,50,60,70,100\}$, za $n\le 30$ vseh 29 vrednosti
+$\alpha$, za $n\ge40$ podmnožico 11 vrednosti
+($0{,}001;0{,}01;0{,}05;0{,}1;0{,}2;0{,}3;0{,}5;0{,}7;0{,}9;0{,}95;0{,}99$).
+
+\section{Rezultati}
+\textbf{Sistematično iskanje.} Pregledali smo vsa drevesa do vključno $n=26$
+(skupaj $80\,959\,560$ dreves, skupni čas izvajanja je znašal $6131\,\text{s}$, oz. približno $1{,}7\,\text{ure}$). 
+Čas za vse $\alpha$ skupaj je pri $n=22$ znašal $286\,\text{s}$, pri
+$n=23$ pa $725\,\text{s}$, kar se ujema z rastjo števila dreves (faktor $\approx 2{,}5$). Hipoteza o največ enem
+vozlišču stopnje, ki ni $1$ ali $6$, velja za vse preverjene $n$ in $\alpha$ (zabeleženih je bilo $0$ protiprimerov).
+Struktura ekstremalnih dreves: sestavljena so iz maksimalnega števila vozlišč največje stopnje $\Delta = 6$ (natančneje $\lfloor (n-2)/5 \rfloor$), listov stopnje $1$ ter največ enega preostalega notranjega vozlišča s stopnjo $d \in \{2, 3, 4, 5\}$ (kadar $n - 2$ ni deljivo s $5$). Ta porazdelitev stopenj ostaja nespremenjena ne glede na vrednost parametra $\alpha \in [0{,}001,\, 0{,}99]$ in sledi enotnemu vzorcu za vsak $n$.
+Pri danem $n$ je ekstremalnih dreves lahko več (neizomorfna drevesa v istem razredu), njihovo število
+pada z večanjem $\Delta$, saj je pri fiksnem $n$ notranjih vozlišč približno $(n-2)/(\Delta-1)$.
+
+\textbf{Hevristika.} Rezultati so zbrani v tabeli (na vrstico 100 ponovitev; stolpec \emph{hipoteza} pove,
+pri koliko vrednostih $\alpha$ je bilo vsaj eno najdeno drevo brez hipoteze).
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & korakov & št.\ $\alpha$ & čas na $\alpha$ [s] & največ najboljših dreves & hipoteza \emph{ne} velja \\
+\midrule
+16  & 1000 & 29 & $\approx$12   & 1  & 0/29 \\
+30  & 1000 & 29 & $\approx$21   & 4  & 0/29 \\
+40  & 1000 & 11 & 27--28        & 7  & 1/11 \\
+50  & 1000 & 11 & 34--38        & 2  & 7/11 \\
+60  & 2000 & 11 & 80--83        & 3  & 3/11 \\
+60  & 5000 & 11 & 203--220      & 11 & 0/11 \\
+70  & 2000 & 11 & 89--100       & 3  & 5/11 \\
+100 & 2000 & 11 & 130--142      & 1  & 11/11 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Pri $n\le30$ hipoteza povsod drži. Pri večjih $n$ se pojavijo primeri, kjer ne drži, vendar so to
+najverjetneje posledica prekratkega iskanja in ne protiprimeri: pri $n=60$ je iskanje s 5000 koraki
+za vseh 11 vrednosti $\alpha$ dalo indeks, ki je večji ali enak indeksu iz iskanja z 2000 koraki, in hipoteza
+je držala povsod. Pri vseh treh $\alpha$, kjer je 2000 korakov prineslo \emph{False}
+($\alpha=0{,}05;\,0{,}9;\,0{,}99$), je daljše iskanje našlo strogo višji indeks
+($71{,}040>71{,}003$; $1706{,}452>1688{,}138$; $2395{,}856>2367{,}287$). Pri $n=100$ je \emph{False} pri
+vseh $\alpha$, zato 2000 korakov očitno ne zadošča. Pri $n\ge50$ torej hevristika hipoteze ne potrdi
+ne ovrže; protiprimera nismo našli.
+
+\section{Težave in rešitve}
+\begin{itemize}
+\item \textbf{Časovna zahtevnost.} Iskanje je enojedrno preveč počasno za $n\ge25$; rešitev je razdelitev
+dela z \texttt{geng res/mod} na 10 procesov. Rezultati se po vsakem $n$ shranijo v \texttt{rezultati.csv}
+(ena vrstica na $(n,\Delta,\alpha)$) in \texttt{zgodovina.csv} (dnevnik zagonov).
+\item \textbf{Pomanjkanje pomnilnika pri $n=27$.} Po več kot eni uri se je izračun končal z napako
+\texttt{NO DATA}, sistem pa je izpisal \texttt{Out of memory: Killed process}. Vzrok je predvsem
+predpomnilnik razredov dreves, ki ga ima vsak proces posebej in ki z $n$ hitro raste; ker se
+rezultati niso shranjevali sproti, se je izgubilo vso delo.
+\item \textbf{Nezanesljivost hevristike pri velikih $n$.} Premajhno število korakov je dajalo
+\emph{False}, zato smo korake pri $n=60$ povečali (poskus v tabeli). Za $n\ge100$ bi bilo treba
+korake znatno povečati.
+\item \textbf{Okolje.} SageMath na Windows ni na voljo kot navaden program, zato smo ga namestili v WSL2
+(Ubuntu); za deljenje dela smo uporabili Git (veja \texttt{delta6}, ločena od \texttt{delta5}).
+\end{itemize}
+
+\section{Sklep}
+Za $\Delta=6$ smo sistematično pregledali drevesa do $n=26$ in z vzpenjanjem
+preverili večja drevesa do $n=100$. \ZAP{glavna ugotovitev o hipotezi in strukturi}. Hevristični
+rezultati pri $n\ge50$ so zaradi nezadostnega števila korakov nezanesljivi; za trdnejše sklepe bi bilo
+treba iskanje podaljšati.
+
+\section*{Uporaba orodij umetne inteligence}
+Pri delu smo uporabili pomočnika Claude (Anthropic) za pomoč pri namestitvi okolja (WSL, Sage, Git),
+pisanju vzporedne različice iskanja in zaganjalnikov, razlagi rezultatov in osnutku tega poročila.
+Kodo smo preverili s testi na majhnih primerih in s primerjavo navadne in vzporedne različice;
+vse rezultate je pregledal avtor.
+
+\end{document}
